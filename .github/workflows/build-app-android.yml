@@ -68,6 +68,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          for v in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Secret ANDROID_$v is missing. Run scripts/make-android-key.sh"; exit 1; }
+          done
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
