@@ -1,0 +1,19 @@
+# Used by the bundled Caddy (docker compose --profile caddy). If you already run Caddy for
+# Afrivance, copy the three blocks below into that Caddyfile instead (see README, step 5).
+{$APP_DOMAIN} {
+	encode gzip
+	reverse_proxy laundry-app:80
+}
+
+{$ADMIN_DOMAIN} {
+	encode gzip
+	reverse_proxy laundry-admin:80
+}
+
+{$API_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy laundry-api:8000
+}

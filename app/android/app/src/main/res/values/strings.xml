@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Laundry on Wheels</string>
+    <string name="title_activity_main">Laundry on Wheels</string>
+    <string name="package_name">ai.afrivance.laundry</string>
+    <string name="custom_url_scheme">ai.afrivance.laundry</string>
+</resources>
