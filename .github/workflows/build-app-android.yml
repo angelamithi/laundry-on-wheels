@@ -40,6 +40,8 @@ jobs:
 
       - name: Build the web app and copy it into the Android project
         run: |
+          # Windows adds "...:Zone.Identifier" files to downloaded files; Android refuses them.
+          find .. -name '*Zone.Identifier' -type f -delete
           npm ci --no-audit --no-fund
           npx vite build
           npx cap sync android
